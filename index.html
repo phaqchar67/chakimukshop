@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หอมชาไข่มุก - ไข่มุกแท้ 100%</title>
+    <!-- Google Fonts: Prompt เพื่อความทันสมัยสไตล์ Minimal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons สำหรับการแสดงสัญลักษณ์และ Social Media ต่างๆ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --------------------------------------------------
+           1. RESET & BASE STYLES (Material Design 3 Theme)
+        -------------------------------------------------- */
+        :root {
+            --md-sys-color-primary: #2E7D32;       /* สีรอง: เขียวเข้ม */
+            --md-sys-color-secondary: #81C784;     /* สีรอง: เขียวอ่อน */
+            --md-sys-color-background: #FAFAFA;    /* สีหลัก: ขาวอ่อน */
+            --md-sys-color-surface: #FFFFFF;       /* สีหลัก: ขาว */
+            --md-sys-color-surface-variant: #F1F8E9;
+            --md-sys-color-on-surface: #1B5E20;    
+            --md-sys-color-text-main: #212121;     
+            --md-sys-color-text-sub: #666666;      
+            --md-shape-corner-card: 24px;          /* มุมโค้งมนเด่นชัดตามสไตล์ Material 3 */
+            --md-shape-corner-button: 100px;
+            --md-elevation-1: 0px 1px 3px 0px rgba(0, 0, 0, 0.05), 0px 1px 2px 0px rgba(0, 0, 0, 0.1);
+            --md-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.06), 0px 1px 2px 0px rgba(0, 0, 0, 0.12);
+            --md-elevation-3: 0px 4px 12px 4px rgba(0, 0, 0, 0.08), 0px 2px 4px 0px rgba(0, 0, 0, 0.14);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --------------------------------------------------
+           2. NAVIGATION BAR
+        -------------------------------------------------- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px); /* Glassmorphism Effect เล็กน้อย */
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--md-elevation-1);
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--md-elevation-2);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--md-sys-color-primary);
+        }
+
+        .brand-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--md-sys-color-text-sub);
+            position: relative;
+            padding: 4px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--md-sys-color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--md-sys-color-primary);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--md-sys-color-primary);
+            cursor: pointer;
+        }
+
+        /* --------------------------------------------------
+           3. HERO BANNER
+        -------------------------------------------------- */
+        .hero-section {
+            min-height: 90vh;
+            padding-top: 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F1F8E9 100%);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-slogan {
+            font-size: 1.2rem;
+            color: var(--md-sys-color-text-sub);
+            margin-bottom: 30px;
+            font-weight: 400;
+            border-left: 4px solid var(--md-sys-color-secondary);
+            padding-left: 15px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--md-sys-color-primary);
+            color: white;
+            padding: 14px 36px;
+            border-radius: var(--md-shape-corner-button);
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: var(--md-elevation-2);
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #1B5E20;
+            transform: translateY(-3px);
+            box-shadow: var(--md-elevation-3);
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInRight 1s ease;
+        }
+
+        .hero-banner-img {
+            width: 100%;
+            max-width: 480px;
+            border-radius: var(--md-shape-corner-card);
+            box-shadow: var(--md-elevation-3);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+            border: 6px solid var(--md-sys-color-surface);
+            transform: rotate(-2deg);
+            transition: var(--transition-smooth);
+        }
+
+        .hero-banner-img:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        /* Elements ตกแต่งพื้นหลังสไตล์ Minimal */
+        .circle-deco {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--md-sys-color-secondary) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        .deco-1 { width: 400px; height: 400px; right: -100px; top: -100px; }
+        .deco-2 { width: 300px; height: 300px; left: -100px; bottom: -50px; }
+
+        /* --------------------------------------------------
+           4. ABOUT SECTION
+        -------------------------------------------------- */
+        .section-padding {
+            padding: 100px 20px;
+        }
+
+        .about-section {
+            background-color: var(--md-sys-color-surface);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--md-sys-color-primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--md-sys-color-text-main);
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(241,248,233,0.5) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 50px 40px;
+            border-radius: var(--md-shape-corner-card);
+            box-shadow: var(--md-elevation-1);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: var(--transition-smooth);
+        }
+
+        .about-card:hover {
+            box-shadow: var(--md-elevation-3);
+            transform: translateY(-2px);
+        }
+
+        .about-icon {
+            font-size: 3.5rem;
+            color: var(--md-sys-color-primary);
+            margin-bottom: 20px;
+        }
+
+        .about-description {
+            font-size: 1.4rem;
+            color: var(--md-sys-color-on-surface);
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        /* --------------------------------------------------
+           5. PRODUCT SECTION & FILTER GRID
+        -------------------------------------------------- */
+        .product-section {
+            background-color: var(--md-sys-color-background);
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background-color: var(--md-sys-color-surface);
+            border: 1px solid rgba(0,0,0,0.08);
+            color: var(--md-sys-color-text-sub);
+            padding: 10px 24px;
+            border-radius: var(--md-shape-corner-button);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--md-sys-color-primary);
+            color: white;
+            border-color: var(--md-sys-color-primary);
+            box-shadow: var(--md-elevation-2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card {
+            background-color: var(--md-sys-color-surface);
+            border-radius: var(--md-shape-corner-card);
+            overflow: hidden;
+            box-shadow: var(--md-elevation-1);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--md-elevation-3);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* อัตราส่วน 1:1 จตุรัส สวยงามสม่ำเสมอ */
+            overflow: hidden;
+            background-color: #f5f5f5;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: var(--md-sys-color-primary);
+            padding: 4px 14px;
+            border-radius: var(--md-shape-corner-button);
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--md-sys-color-text-main);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--md-sys-color-text-sub);
+            margin-left: 2px;
+        }
+
+        .btn-order {
+            background-color: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .btn-order {
+            background-color: var(--md-sys-color-primary);
+            color: white;
+        }
+
+        /* --------------------------------------------------
+           6. CONTACT SECTION
+        -------------------------------------------------- */
+        .contact-section {
+            background-color: var(--md-sys-color-surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .contact-item-card {
+            background-color: var(--md-sys-color-background);
+            padding: 24px;
+            border-radius: var(--md-shape-corner-card);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .contact-item-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--md-elevation-1);
+            background-color: var(--md-sys-color-surface-variant);
+        }
+
+        .contact-icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background-color: white;
+            color: var(--md-sys-color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--md-elevation-1);
+        }
+
+        .contact-details h4 {
+            font-size: 0.9rem;
+            color: var(--md-sys-color-text-sub);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--md-sys-color-text-main);
+        }
+
+        .map-wrapper {
+            border-radius: var(--md-shape-corner-card);
+            overflow: hidden;
+            box-shadow: var(--md-elevation-2);
+            height: 100%;
+            min-height: 320px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .map-placeholder i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        /* --------------------------------------------------
+           7. FOOTER
+        -------------------------------------------------- */
+        footer {
+            background-color: #1B5E20;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid white;
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icon-btn:hover {
+            background-color: white;
+            color: var(--md-sys-color-primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* --------------------------------------------------
+           8. ANIMATIONS & RESPONSIVE BREAKPOINTS
+        -------------------------------------------------- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px) rotate(0deg); }
+            to { opacity: 1; transform: translateX(0) rotate(-2deg); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            6
